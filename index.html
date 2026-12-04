@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahmed Gibran — Notebook</title>
+  <meta name="description" content="Ahmed Gibran's open notebook: the work, questions, experiments, and ideas behind building businesses.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23F7F6F2%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-size=%2730%27 font-family=%27Georgia,serif%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%2320211F%27%3EAG.%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="localbar" class="localbar mono" hidden>
+    You're viewing your local edits. Visitors can't see them until you publish.
+    <button id="localbarBtn" class="linklike">Open editor</button>
+  </div>
+
+  <header class="nav">
+    <a class="mark" href="#/" aria-label="Home">AG.</a>
+    <nav aria-label="Main">
+      <a href="#writing">Writing</a>
+      <a href="#about">About</a>
+      <button id="editBtn" class="linklike" type="button">Edit Site</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="home">
+      <section class="hero wrap">
+        <div class="hero-text">
+          <h1>Ideas are easy. Building is the interesting part.</h1>
+          <p class="lead">I'm Ahmed. This is my open notebook — a place to document the work, questions, experiments, and ideas behind building businesses and exploring branding, technology, business, and human behavior.</p>
+          <a class="textlink" href="#writing">Read the journal</a>
+        </div>
+        <figure class="portrait">
+          <img src="ahmed.jpg" alt="Illustrated portrait of Ahmed Gibran standing in a green field" width="800" height="1200">
+          <figcaption class="mono">Ahmed Gibran</figcaption>
+        </figure>
+      </section>
+
+      <section class="focus wrap" aria-label="Current focus">
+        <span class="label mono">Currently</span>
+        <p id="focusText"></p>
+      </section>
+
+      <section id="writing" class="wrap writing">
+        <div class="sec-head">
+          <div><h2>Writing</h2><p id="count" class="mono"></p></div>
+          <input id="search" type="search" placeholder="Search titles and text" aria-label="Search articles">
+        </div>
+        <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+        <ul id="list" class="list"></ul>
+      </section>
+
+      <section id="about" class="wrap about">
+        <h2>Curiosity, put to work.</h2>
+        <div class="about-text">
+          <p>I'm interested in how ideas become businesses, how brands earn meaning, how technology changes what is possible, and how people make decisions.</p>
+          <p>This journal isn't a polished success story. It's a record of the process: what I'm trying, what I'm learning, what goes wrong, and what changes my mind.</p>
+        </div>
+      </section>
+    </div>
+
+    <div id="articleView" class="wrap" hidden></div>
+  </main>
+
+  <footer class="footer wrap">
+    <span>Ahmed Gibran</span>
+    <span class="mono">© <span id="year"></span></span>
+    <span class="flinks">
+      <a id="fEmail" href="#">Email</a>
+      <a id="fLinkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a id="fTwitter" href="#" target="_blank" rel="noopener">X / Twitter</a>
+    </span>
+  </footer>
+
+  <div id="editor" class="editor" hidden role="dialog" aria-modal="true" aria-label="Site editor">
+    <div class="ed-top">
+      <strong>Editor</strong>
+      <span id="edStatus" class="mono ed-status"></span>
+      <div class="ed-actions">
+        <button id="exportBtn" class="btn primary" type="button">Export posts.js</button>
+        <button id="backupBtn" class="btn" type="button">Backup JSON</button>
+        <label class="btn">Import JSON<input id="importFile" type="file" accept="application/json,.json" hidden></label>
+        <button id="resetBtn" class="btn" type="button">Discard local changes</button>
+        <button id="closeBtn" class="btn" type="button">Close</button>
+      </div>
+    </div>
+    <div class="ed-body">
+      <aside class="ed-side">
+        <label for="focusInput" class="mono">Current focus</label>
+        <input id="focusInput" type="text">
+        <button id="newBtn" class="btn primary" type="button">New post</button>
+        <ul id="edList" class="ed-list"></ul>
+      </aside>
+      <section class="ed-main">
+        <p id="edEmpty" class="muted" hidden>No posts yet. Choose New post to start writing.</p>
+        <form id="edForm" onsubmit="return false">
+          <label for="fTitle" class="mono">Title</label>
+          <input id="fTitle" type="text" class="big">
+          <div class="row3">
+            <div><label for="fCat" class="mono">Category</label><select id="fCat"></select></div>
+            <div><label for="fDate" class="mono">Publication date</label><input id="fDate" type="date"></div>
+            <div><label for="fStatus" class="mono">Status</label>
+              <select id="fStatus"><option value="draft">Draft (hidden)</option><option value="published">Published</option></select></div>
+          </div>
+          <label for="fDesc" class="mono">Short description</label>
+          <input id="fDesc" type="text">
+          <label for="fBody" class="mono">Article</label>
+          <textarea id="fBody" spellcheck="true"></textarea>
+          <div id="edPreview" class="prose-wrap" hidden></div>
+          <p class="hint mono">Blank line = new paragraph. ## Heading, ### Subheading, &gt; quote, - list, 1. list, **bold**, *italic*, [text](https://link), ---</p>
+          <div class="ed-buttons">
+            <button id="saveBtn" class="btn primary" type="button">Save</button>
+            <button id="previewBtn" class="btn" type="button">Preview</button>
+            <button id="delBtn" class="btn danger" type="button">Delete</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script src="posts.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
